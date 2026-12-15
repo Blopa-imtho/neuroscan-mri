@@ -76,7 +76,7 @@ Se abre el navegador en **http://localhost:8501**.
 
 | Pestaña | Para qué |
 |---|---|
-| 📤 **Analizar mis imágenes** | Subir una o varias imágenes (JPG/PNG), por ejemplo fotos tomadas con el celular. |
+| 📤 **Analizar mis imágenes** | Subir una o varias imágenes (JPG/PNG) o activar **📷 Tomar una foto con la cámara** (la cámara se abre dentro de la página; ideal en el celular). |
 | 🧪 **Ejemplos del set de prueba** | Probar con imágenes del set de TEST que tienen etiqueta real. *Evaluar el set de prueba completo* recalcula Accuracy y F1-macro (76,32 % y 0,7415). |
 | 📘 **Cómo funciona** | Flujo de la app, comparación del preprocesamiento y arquitectura (leída del contrato). |
 

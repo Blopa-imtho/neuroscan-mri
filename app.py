@@ -572,16 +572,27 @@ def main():
 
     # --- Pestaña 1: imágenes del usuario (por ejemplo, fotos tomadas con el celular) ---
     with tab_subir:
+        # Sin filtro "type": en Android, Chrome a veces descarta en silencio fotos de la galería por su nombre o
+        # tipo. El formato real se valida igual en leer_imagen() (revisa el CONTENIDO: solo JPG/PNG).
         archivos = st.file_uploader(
-            "Sube una o varias imágenes de resonancia magnética", type=EXTENSIONES, accept_multiple_files=True,
-            help="JPG o PNG. Sirven fotos tomadas con el celular: se corrige la rotación y se ajustan "
-                 "tamaño y canales automáticamente.")
-        if archivos:
-            imagenes = [(a.name, a.getvalue(), None) for a in archivos]
+            "Sube una o varias imágenes de resonancia magnética (JPG o PNG)", accept_multiple_files=True,
+            help="Sirven fotos tomadas con el celular: se corrige la rotación y se ajustan tamaño y canales "
+                 "automáticamente. Si el archivo no es JPG/PNG, la app lo avisa y sigue con los demás.")
+
+        # Cámara dentro de la página: la foto no se pierde al cambiar de app (problema común en Android)
+        usar_camara = st.toggle("📷 Tomar una foto con la cámara",
+                                help="Abre la cámara dentro de la página. En el celular puedes cambiar a la "
+                                     "cámara trasera con el botón de la vista previa.")
+        foto = st.camera_input("Encuadra la resonancia para que llene la foto", key="camara") if usar_camara else None
+
+        imagenes = [(a.name, a.getvalue(), None) for a in archivos or []]
+        if foto is not None:
+            imagenes.append(("foto_camara.jpg", foto.getvalue(), None))
+        if imagenes:
             procesar_imagenes(imagenes, str(ruta_modelo), con_gradcam, clave="subidas")
         else:
-            st.info("Arrastra aquí tus imágenes o usa el botón **Upload**. Puedes subir varias a la vez "
-                    "(también fotos tomadas con el celular).", icon="👆")
+            st.info("Usa el botón **Upload** para subir imágenes (puedes subir varias a la vez) o activa "
+                    "**📷 Tomar una foto con la cámara**.", icon="👆")
 
     # --- Pestaña 2: imágenes del set de TEST (el modelo nunca las vio al entrenar) ---
     with tab_ejemplos:
