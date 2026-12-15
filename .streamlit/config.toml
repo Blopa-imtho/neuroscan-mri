@@ -5,7 +5,7 @@ primaryColor = "#6D28D9"        # color de acento (botones, barras, selector)
 
 [server]
 maxUploadSize = 25              # MB por archivo: suficiente para fotos de celular
-fileWatcherType = "none"        # no vigilar cambios de archivos: ahorra CPU y evita avisos de PyTorch
+fileWatcherType = "auto"        # recargar app.py cuando cambia (así Streamlit Cloud aplica cada push de GitHub)
 
 [browser]
 gatherUsageStats = false        # no enviar estadísticas de uso
