@@ -6,6 +6,9 @@ del curso Machine Learning 2026: el modelo se ejecuta en formato **ONNX** con **
 
 En test (38 imágenes que el modelo nunca vio): **Accuracy 76,32 % · F1-macro 0,7415**.
 
+**🌐 App publicada:** https://neuroscan-mri-pablo.streamlit.app
+**📦 Repositorio:** https://github.com/Blopa-imtho/neuroscan-mri
+
 > ⚕️ Proyecto académico. No es un dispositivo médico.
 
 ## Origen del modelo

@@ -70,11 +70,13 @@ Generado por `verificar_app.py` el 2026-12-15 18:01. Modelo de la app: `modelo_c
 | ok_mri_con_transparencia.png | se procesa | OK    180x218 RGBA rotada=False -> yes (64.0%) | ✅ |
 | ok_mri_escala_grises.png | se procesa | OK    300x168 L    rotada=False -> no (97.2%) | ✅ |
 
-## 4. Pruebas en la URL pública (completar después del despliegue)
+## 4. Pruebas en la URL pública
+
+App desplegada en Streamlit Community Cloud: https://neuroscan-mri-pablo.streamlit.app
 
 | Fecha | Prueba | Resultado esperado | Resultado obtenido | ¿OK? |
 |---|---|---|---|---|
-| | La URL abre la app | Se ve el título NeuroScan MRI | | |
+| 2026-12-15 | La URL abre la app | Se ve el título NeuroScan MRI | Abre con el título, las 3 pestañas y la ficha del modelo (huella MD5 `478cd98e0917`, la misma del archivo local) | ✅ |
 | | Subir una imagen **con tumor** (JPG) | Clase, confianza y probabilidades | | |
 | | Subir una imagen **sin tumor** (PNG) | Clase, confianza y probabilidades | | |
 | | Subir un archivo que no es imagen | Mensaje de error, la app no se cae | | |
