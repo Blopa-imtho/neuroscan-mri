@@ -1,0 +1,56 @@
+{
+  "validacion": {
+    "F1-macro": 0.7288,
+    "Accuracy": 0.7561,
+    "Recall tumor": 0.9167,
+    "Recall sano": 0.5294
+  },
+  "test": {
+    "F1-macro": 0.7415,
+    "Accuracy": 0.7632,
+    "Recall tumor": 0.8696,
+    "Recall sano": 0.6
+  },
+  "comparacion_test": {
+    "cnn_mejorado (nuevo)": {
+      "F1-macro": 0.7415,
+      "Accuracy": 0.7632,
+      "Recall tumor": 0.8696,
+      "Recall sano": 0.6
+    },
+    "cnn_class_weight.keras": {
+      "F1-macro": 0.6696,
+      "Accuracy": 0.6842,
+      "Recall tumor": 0.7391,
+      "Recall sano": 0.6
+    },
+    "cnn_original.keras": {
+      "F1-macro": 0.525,
+      "Accuracy": 0.6316,
+      "Recall tumor": 0.913,
+      "Recall sano": 0.2
+    }
+  },
+  "matriz_confusion_test": [
+    [
+      9,
+      6
+    ],
+    [
+      3,
+      20
+    ]
+  ],
+  "epocas_entrenadas": 93,
+  "mejor_epoca": 73,
+  "minutos": 19.4,
+  "datos": {
+    "train": 150,
+    "val": 41,
+    "test": 38
+  },
+  "class_weight": {
+    "no": 1.339,
+    "yes": 0.798
+  }
+}

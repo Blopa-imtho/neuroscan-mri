@@ -1,0 +1,12 @@
+# Solo para REENTRENAR o volver a EXPORTAR el modelo en este PC (la app NO los necesita: usa requirements.txt).
+# Versiones exactas del entorno donde se entrenó y exportó el modelo (Python 3.14).
+# PyTorch: instalar la versión CPU ->  pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+keras==3.15.1
+torch==2.15.0        # Keras usa PyTorch como motor porque la CPU no tiene AVX (TensorFlow lo exige)
+scikit-learn==1.9.1
+onnx==1.23.2
+onnxruntime==1.32.0
+streamlit==1.68.0
+numpy==2.5.5
+pillow==13.0.0
+pandas==3.1.1

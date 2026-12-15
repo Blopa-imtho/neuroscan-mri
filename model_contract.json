@@ -1,0 +1,183 @@
+{
+  "modelo": "modelo_cnn.onnx",
+  "origen": "modelos/cnn_mejorado.keras (entrenado desde cero con entrenar_mejorado.py)",
+  "input_name": "input",
+  "input_shape": [
+    1,
+    64,
+    64,
+    3
+  ],
+  "tipo_entrada": "float32",
+  "canales": "RGB",
+  "rango_entrada": [
+    0,
+    255
+  ],
+  "preprocesamiento": "convert('RGB'), resize 64x64 BILINEAR (PIL), float32 con valores 0-255",
+  "normalizacion": "Rescaling(1/255) está DENTRO del modelo: NO dividir entre 255 en la app",
+  "clases": [
+    "no",
+    "yes"
+  ],
+  "salidas": {
+    "probabilidades": [
+      "lote",
+      2
+    ],
+    "activaciones": [
+      "lote",
+      16,
+      16,
+      128
+    ],
+    "caracteristicas": [
+      "lote",
+      128
+    ]
+  },
+  "parametros": 110018,
+  "arquitectura": [
+    {
+      "capa": "rescaling",
+      "tipo": "Rescaling",
+      "forma_salida": [
+        null,
+        64,
+        64,
+        3
+      ],
+      "parametros": 0
+    },
+    {
+      "capa": "conv2d",
+      "tipo": "Conv2D (relu)",
+      "forma_salida": [
+        null,
+        64,
+        64,
+        32
+      ],
+      "parametros": 896
+    },
+    {
+      "capa": "max_pooling2d",
+      "tipo": "MaxPooling2D",
+      "forma_salida": [
+        null,
+        32,
+        32,
+        32
+      ],
+      "parametros": 0
+    },
+    {
+      "capa": "conv2d_1",
+      "tipo": "Conv2D (relu)",
+      "forma_salida": [
+        null,
+        32,
+        32,
+        64
+      ],
+      "parametros": 18496
+    },
+    {
+      "capa": "max_pooling2d_1",
+      "tipo": "MaxPooling2D",
+      "forma_salida": [
+        null,
+        16,
+        16,
+        64
+      ],
+      "parametros": 0
+    },
+    {
+      "capa": "conv2d_2",
+      "tipo": "Conv2D (relu)",
+      "forma_salida": [
+        null,
+        16,
+        16,
+        128
+      ],
+      "parametros": 73856
+    },
+    {
+      "capa": "max_pooling2d_2",
+      "tipo": "MaxPooling2D",
+      "forma_salida": [
+        null,
+        8,
+        8,
+        128
+      ],
+      "parametros": 0
+    },
+    {
+      "capa": "global_average_pooling2d",
+      "tipo": "GlobalAveragePooling2D",
+      "forma_salida": [
+        null,
+        128
+      ],
+      "parametros": 0
+    },
+    {
+      "capa": "dense",
+      "tipo": "Dense (relu)",
+      "forma_salida": [
+        null,
+        128
+      ],
+      "parametros": 16512
+    },
+    {
+      "capa": "dropout",
+      "tipo": "Dropout",
+      "forma_salida": [
+        null,
+        128
+      ],
+      "parametros": 0
+    },
+    {
+      "capa": "dense_1",
+      "tipo": "Dense (softmax)",
+      "forma_salida": [
+        null,
+        2
+      ],
+      "parametros": 258
+    }
+  ],
+  "entrenamiento": {
+    "script": "entrenar_mejorado.py",
+    "epocas_entrenadas": 93,
+    "mejor_epoca": 73,
+    "datos": {
+      "train": 150,
+      "val": 41,
+      "test": 38
+    },
+    "test": {
+      "F1-macro": 0.7415,
+      "Accuracy": 0.7632,
+      "Recall tumor": 0.8696,
+      "Recall sano": 0.6
+    }
+  },
+  "validacion_onnx": {
+    "imagenes_test": 38,
+    "diferencia_maxima": 1.1920928955078125e-07,
+    "misma_clase": "38/38",
+    "tolerancia": 0.001
+  },
+  "versiones_exportacion": {
+    "keras": "3.15.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0"
+  }
+}

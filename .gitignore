@@ -1,0 +1,29 @@
+# Entorno virtual y archivos temporales
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+logs/
+*.log
+
+# Solo para usar la app en este PC con Windows (no forman parte del despliegue del NB08)
+lanzador.pyw
+servidor.py
+iniciar_app.bat
+neuroscan.ico
+
+# Material local: respaldo, experimentos descartados, capturas, archivos de prueba y guía personal
+respaldo/
+referencia/
+experimentos/
+capturas/
+pruebas/
+GUIA_DEFENSA.md
+preparar_ejemplos.py
+verificar_app.py
+
+# De modelos/ solo se sube el modelo de origen del ONNX (para poder repetir el NB07) y sus métricas
+modelos/*
+!modelos/cnn_mejorado.keras
+!modelos/metricas_mejorado.json
+!modelos/history_mejorado.csv

@@ -1,0 +1,14 @@
+# Configuración de Streamlit para esta app (se lee automáticamente al ejecutar desde esta carpeta)
+
+[theme]
+primaryColor = "#6D28D9"        # color de acento (botones, barras, selector)
+
+[server]
+maxUploadSize = 25              # MB por archivo: suficiente para fotos de celular
+fileWatcherType = "none"        # no vigilar cambios de archivos: ahorra CPU y evita avisos de PyTorch
+
+[browser]
+gatherUsageStats = false        # no enviar estadísticas de uso
+
+[client]
+toolbarMode = "minimal"         # menú superior simplificado
