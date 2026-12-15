@@ -16,7 +16,8 @@ neuroscan.ico
 respaldo/
 referencia/
 experimentos/
-capturas/
+capturas/*
+!capturas/nube_*.png
 pruebas/
 GUIA_DEFENSA.md
 preparar_ejemplos.py

@@ -76,8 +76,12 @@ App desplegada en Streamlit Community Cloud: https://neuroscan-mri-pablo.streaml
 
 | Fecha | Prueba | Resultado esperado | Resultado obtenido | ¿OK? |
 |---|---|---|---|---|
-| 2026-12-15 | La URL abre la app | Se ve el título NeuroScan MRI | Abre con el título, las 3 pestañas y la ficha del modelo (huella MD5 `478cd98e0917`, la misma del archivo local) | ✅ |
-| | Subir una imagen **con tumor** (JPG) | Clase, confianza y probabilidades | | |
-| | Subir una imagen **sin tumor** (PNG) | Clase, confianza y probabilidades | | |
-| | Subir un archivo que no es imagen | Mensaje de error, la app no se cae | | |
-| | Pestaña *Ejemplos* → set completo | Accuracy 76,32 % · F1-macro 0,7415 | | |
+| 2026-12-15 | La URL abre la app | Se ve el título NeuroScan MRI | Abre en ~8 s con el título, las 3 pestañas y la ficha del modelo (huella MD5 `478cd98e0917`, la misma del archivo local). Sin errores | ✅ |
+| 2026-12-15 | Subir una imagen **con tumor** (`Y97.JPG`) | Clase, confianza y probabilidades | **Con tumor 65,4 %** (sin tumor 34,6 %) + Grad-CAM. Igual que en local | ✅ |
+| 2026-12-15 | Subir una imagen **sin tumor** (`no 9.png`) | Clase, confianza y probabilidades | **Sin tumor 97,0 %** (con tumor 3,0 %) + Grad-CAM. Igual que en local | ✅ |
+| 2026-12-15 | Subir un archivo que no es imagen (`error_no_es_imagen.jpg`) | Mensaje de error, la app no se cae | "El archivo no es una imagen válida (su contenido no es JPG ni PNG)". La app sigue funcionando | ✅ |
+| 2026-12-15 | Pestaña *Ejemplos* → set completo | Accuracy 76,32 % · F1-macro 0,7415 | 38 imágenes · **Accuracy 76,32 % · F1-macro 0,7415** · 9 mal clasificadas (6 + 3, como la matriz de confusión) · 11 s | ✅ |
+| 2026-12-15 | Pantalla de celular (iPhone 13) + foto de celular de 12 MP (`ok_foto_celular_con_tumor.jpg`) | Se ve bien y clasifica | Diseño en una columna, sin desplazamiento horizontal · **Con tumor 82,7 %**, igual que en local | ✅ |
+
+Pruebas hechas con Google Chrome automatizado (Playwright) sobre la URL pública. Capturas: `capturas/nube_01_inicio.png`
+a `capturas/nube_07_celular_resultado.png`.
